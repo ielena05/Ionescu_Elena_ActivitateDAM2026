@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "lab2-3_DAM"
 include(":app")
+include(":laborator10")
