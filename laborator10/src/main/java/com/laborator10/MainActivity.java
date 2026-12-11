@@ -26,7 +26,8 @@ public class MainActivity extends AppCompatActivity {
     private Button adauga;
     private Button lista;
     private Button btnFiltrare;
-
+    private  Button btnFavorite;
+    private Button btnSetari;
     private Intent intent;
     private static final int REQUEST_CODE_ADD=1;
     private static final int REQUEST_CODE_LIST = 2;
@@ -71,6 +72,18 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, listaFiltrata.toString(),
                     Toast.LENGTH_LONG).show();
         });
+        btnFavorite = findViewById(R.id.btnFavorite);
+
+        btnFavorite.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, FavoriteActivity.class);
+            startActivity(intent);
+        });
+        btnSetari = findViewById(R.id.btnSetariID);
+
+        btnSetari.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SettingsActivity.class);
+            startActivity(intent);
+        });
 
     }
 
@@ -97,5 +110,11 @@ public class MainActivity extends AppCompatActivity {
             listaTelevizor.clear();
             listaTelevizor.addAll(televizorDAO.getAll());
         }
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        SetariText.aplica(this, btnFavorite);
     }
 }
